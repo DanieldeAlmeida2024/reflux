@@ -32,3 +32,11 @@ test('RFX-U04: matches seleciona primeira regra encontrada', () => {
   assert.equal(matches('nada', { serie: /Serie/ }), null);
   assert.equal(matches('', { empty: /.*/ }, 'default'), 'default');
 });
+
+test('match devolve a primeira captura sem alterar o cursor da expressão', () => {
+  const regex = /ep-(\d+)/g;
+  regex.lastIndex = 5;
+  assert.equal(match('ep-1 ep-2', regex), '1');
+  assert.equal(regex.lastIndex, 5);
+  assert.equal(match('ep-1 ep-2', /ep-\d+/g, 'ausente'), 'ausente');
+});
